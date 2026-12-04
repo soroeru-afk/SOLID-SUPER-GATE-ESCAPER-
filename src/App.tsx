@@ -27,7 +27,7 @@ interface LocationItem {
 interface AppSettings {
   sidebarPosition: 'left' | 'right';
   sidebarWidth: number;
-  theme: 'navy' | 'dark' | 'light' | 'mocha' | 'latte' | 'pink' | 'paper' | 'red';
+  theme: 'white' | 'light' | 'gray' | 'navy' | 'dark' | 'pink' | 'mocha' | 'latte' | 'paper' | 'red';
   language: 'jp' | 'en';
   folderIconColor?: string;
   sidebarOpacity?: number;
@@ -65,12 +65,14 @@ const translations = {
     posLeft: '左側に配置',
     posRight: '右側に配置',
     theme: 'テーマカラー',
-    dark: 'ダーク',
-    navy: 'ネイビー',
+    white: 'ホワイト',
     light: 'ライト',
+    gray: 'グレー',
+    navy: 'ネイビー',
+    dark: 'ダーク',
+    pink: 'ローズ',
     mocha: 'モカ',
     latte: 'ラテ',
-    pink: 'ローズ',
     paper: 'ペーパー',
     red: 'レッド',
     close: '閉じる',
@@ -124,12 +126,14 @@ const translations = {
     posLeft: 'Left',
     posRight: 'Right',
     theme: 'Theme Color',
-    dark: 'Dark',
-    navy: 'Navy',
+    white: 'White',
     light: 'Light',
+    gray: 'Gray',
+    navy: 'Navy',
+    dark: 'Dark',
+    pink: 'Rose',
     mocha: 'Mocha',
     latte: 'Latte',
-    pink: 'Rose',
     paper: 'Paper',
     red: 'Red',
     close: 'Close',
@@ -302,13 +306,15 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const THEME_OPTIONS = [
-  { id: 'navy', label: 'NAVY', color: '#2563eb' },
+  { id: 'white', label: 'WHITE', color: '#ffffff' },
+  { id: 'light', label: 'LIGHT', color: '#a3a3a3' },
+  { id: 'gray', label: 'GRAY', color: '#6e6e6e' },
+  { id: 'navy', label: 'NAVY', color: '#6c93d6' },
   { id: 'dark', label: 'DARK', color: '#334155' },
-  { id: 'light', label: 'LIGHT', color: '#38bdf8' },
+  { id: 'pink', label: 'ROSE', color: '#8C4D58' },
   { id: 'mocha', label: 'MOCHA', color: '#a8856a' },
   { id: 'latte', label: 'LATTE', color: '#d4c5b0' },
   { id: 'paper', label: 'PAPER', color: '#e05638' },
-  { id: 'pink', label: 'ROSE', color: '#8C4D58' },
   { id: 'red', label: 'RED', color: '#9e2a2a' },
 ] as const;
 
@@ -1164,12 +1170,15 @@ export default function App() {
     } catch(e) {}
   };
 
+
   // Dynamic theme-color meta tag sync (Solid series standard: synchronized to Sidebar Header background)
   useEffect(() => {
     const themeHeaderColors: Record<string, string> = {
-      navy: '#000000',
+      white: '#ffffff',
+      light: '#efefef',
+      gray: '#cfcfcf',
+      navy: '#0f1623',
       dark: '#14171d',
-      light: '#ffffff',
       mocha: '#59483A',
       latte: '#9E8668',
       pink: '#26151a',
@@ -1177,7 +1186,7 @@ export default function App() {
       red: '#241113',
       paper: '#EBE4D5',
     };
-    const currentColor = themeHeaderColors[settings.theme || 'navy'] || '#000000';
+    const currentColor = themeHeaderColors[settings.theme || 'navy'] || '#0f1623';
     let metaTag = document.querySelector('meta[name="theme-color"]');
     if (!metaTag) {
       metaTag = document.createElement('meta');
@@ -2833,9 +2842,9 @@ export default function App() {
                       title={`クリックで次のテーマへ切り替え (現在: ${THEME_OPTIONS.find(t => t.id === (settings.theme || 'navy'))?.label || 'NAVY'})`}
                     >
                       <span 
-                        className="w-2.5 h-2.5 rounded-full shrink-0 shadow-xs" 
+                        className="w-2.5 h-2.5 rounded-full shrink-0 shadow-xs border border-black/30" 
                         style={{ 
-                          backgroundColor: THEME_OPTIONS.find(t => t.id === (settings.theme || 'navy'))?.color || '#2563eb' 
+                          backgroundColor: THEME_OPTIONS.find(t => t.id === (settings.theme || 'navy'))?.color || '#6c93d6' 
                         }} 
                       />
                       <span className="font-mono uppercase">{THEME_OPTIONS.find(t => t.id === (settings.theme || 'navy'))?.label || 'NAVY'}</span>
@@ -3474,54 +3483,18 @@ export default function App() {
                     {t('theme')}
                   </label>
                   <div className="flex flex-wrap bg-slate-800 rounded-md p-1 border border-slate-700 gap-1">
-                    <button 
-                      className={`flex-1 min-w-[22%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${(!settings.theme || settings.theme === 'navy') ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'navy' })}
-                    >
-                      {t('navy')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[22%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'dark' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'dark' })}
-                    >
-                      {t('dark')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[22%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'light' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'light' })}
-                    >
-                      {t('light')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[22%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'paper' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'paper' })}
-                    >
-                      {t('paper')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[30%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'mocha' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'mocha' })}
-                    >
-                      {t('mocha')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[30%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'latte' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'latte' })}
-                    >
-                      {t('latte')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[30%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'pink' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'pink' })}
-                    >
-                      {t('pink')}
-                    </button>
-                    <button 
-                      className={`flex-1 min-w-[30%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${settings.theme === 'red' ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                      onClick={() => saveSettings({ ...settings, theme: 'red' })}
-                    >
-                      {t('red')}
-                    </button>
+                    {THEME_OPTIONS.map((tOpt) => {
+                      const isCurrent = (settings.theme || 'navy') === tOpt.id;
+                      return (
+                        <button
+                          key={tOpt.id}
+                          className={`flex-1 min-w-[22%] flex justify-center items-center py-1.5 text-xs font-bold rounded-sm transition-colors ${isCurrent ? 'bg-cyan-600 text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                          onClick={() => saveSettings({ ...settings, theme: tOpt.id })}
+                        >
+                          {t(tOpt.id)}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
